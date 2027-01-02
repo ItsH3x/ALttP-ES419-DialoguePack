@@ -1,23 +1,36 @@
-# A Link to the Past (Triforge) — Español (Latinoamérica) [`es-419`]
+# A Link to the Past (Triforge) — Community Dialogue Packs
 
-Paquete de diálogos completos (**382/382**) en **Español Latinoamericano neutro (`es-419`)** para **[Triforge](https://github.com/Lejiww/Triforge)** (*The Legend of Zelda: A Link to the Past*), traducido desde el guion japonés original (*Kamigami no Triforce*) con glosario canónico moderno de la saga *Zelda*.
+Standalone external dialogue packs (**382/382 dialogues**) for **[Triforge](https://github.com/Lejiww/Triforge)** (*The Legend of Zelda: A Link to the Past*), built for **[Multi-Language Localization](https://github.com/ItsH3x/MultiLanguageLocalization)**.
 
-> **Nota:** Este repositorio es un **paquete externo independiente** y no forma parte del catálogo oficial de Triforge.
+> **Note:** This repository is a **standalone external collection of dialogue packs** and is not part of the official Triforge mod catalogue.
 
-## Requisitos
-- **[Multi-Language Localization](https://github.com/ItsH3x/MultiLanguageLocalization)** (incluye menús en `es-419`, Selección de partida, HUD `— SALUD —`, glifos `¡`/`¿` y carga directa de `.zip`).
-- Opcional: **[Dynamic Controller Prompts](https://github.com/ItsH3x/DynamicControllerPrompts)** para resolver los tokens `{btn:...}` con tus teclas o control en vivo.
+## Available Dialogue Packs
 
-## Instalación (sin descomprimir ni parchear ROM)
-1. Descarga `ALttP-ES419-DialoguePack-1.0.0.zip` desde la sección de **[Releases](https://github.com/ItsH3x/ALttP-ES419-DialoguePack/releases/latest)**.
-2. Abre Triforge y ve a **Opciones > Mods > Idioma del juego**.
-3. Pulsa **Abrir carpeta de idiomas** y suelta el `.zip` tal cual dentro de `Languages/`.
-4. Pulsa **Recargar paquetes de idioma** y selecciona **Español (Latinoamérica)**.
+| Locale | Language | Script Style | Dialogues | Download (`.zip`) | Author |
+|---|---|---|---|---|---|
+| `es-419` | **Español (Latinoamérica)** | Faithful to Japanese (*Kamigami no Triforce*) + modern canonical *Zelda* glossary | 382 / 382 | [`ALttP-es-419-DialoguePack-1.0.0.zip`](https://github.com/ItsH3x/ALttP-DialoguePacks/releases/latest) | ItsH3x |
+| `en` | **English (Japanese-Faithful)** | Retranslated from Japanese (*Kamigami no Triforce*), restoring Seven Sages, Sacred Realm, Ganondorf, Uncle's true words, and modern item names | 382 / 382 | [`ALttP-en-DialoguePack-1.0.0.zip`](https://github.com/ItsH3x/ALttP-DialoguePacks/releases/latest) | ItsH3x |
 
-## Contenido
-- `es-419/dialogue.json` — 382 diálogos completos fieles al japonés (≤ 30 caracteres por línea manual).
-- `es-419/menu.json` — Etiquetas de Selección de partida, menú Start y HUD `— SALUD —`.
-- `es-419/manifest.json` y `es-419/font.json` — Metadatos y soporte de glifos.
+## Requirements
+- **[Multi-Language Localization](https://github.com/ItsH3x/MultiLanguageLocalization)** (handles menus, File Select, HUD, custom glyphs, and direct `.zip` loading & merging).
+- Optional: **[Dynamic Controller Prompts](https://github.com/ItsH3x/DynamicControllerPrompts)** to resolve `{btn:...}` tokens live to your current keyboard or controller bindings.
 
-## Créditos
-Traducción por **ItsH3x**.
+## Installation (No Unzipping or ROM Patching)
+1. Download the `.zip` for your language from **[Releases](https://github.com/ItsH3x/ALttP-DialoguePacks/releases/latest)**.
+2. Open Triforge and go to **Options > Mods > Game Language** (*Opciones > Mods > Idioma del juego*).
+3. Click **Open Languages folder** (*Abrir carpeta de idiomas*) and drop the `.zip` directly inside `Languages/`.
+4. Click **Reload language packs** (*Recargar paquetes de idioma*) and pick your language.
+
+*(No need to unzip — `Multi-Language Localization` reads `.zip` packs directly and merges them cleanly with any bundled menus sharing the same locale code.)*
+
+## Contributing a New Language Pack (Pull Requests Welcome!)
+Want to add a dialogue pack for **Portuguese (`pt-br`)**, **French (`fr`)**, **German (`de`)**, **Italian (`it`)**, **Spain Spanish (`es`)**, or another language?
+
+1. In Triforge, click **Export JSON template** inside **Options > Mods > Game Language** to generate starter templates from your own ROM (`Languages/_template/`).
+2. Create a folder named after your BCP 47 locale code (matching Triforge's launcher, e.g. `pt-br/`, `fr/`, `de/`, `es/`) containing:
+   - `manifest.json`
+   - `dialogue.json`
+   - `menu.json` *(optional, or submit menus/glyphs directly to [MultiLanguageLocalization](https://github.com/ItsH3x/MultiLanguageLocalization)!)*
+   - `font.json` *(optional custom 8×16 glyphs)*
+3. Keep manual-layout dialogue lines **≤ 30 visible characters** (counting `[Name]` as 6) and use `{btn:Action}`, `{btn:Sword}`, `{btn:Item}`, `{btn:Map}` instead of hardcoded SNES button letters.
+4. Open a Pull Request here — contributors are credited in the table above and in their pack's `manifest.json`!
